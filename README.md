@@ -1,14 +1,6 @@
-# **Behavioral Cloning using Deep Learning** 
----
+# Learning to steer from camera images
 
-**Behavioral Cloning Project**
-
-The goals / steps of this project are the following:
-* Use the simulator to collect data of good driving behavior
-* Build, a convolution neural network in Keras that predicts steering angles from images
-* Train and validate the model with a training and validation set
-* Test that the model successfully drives around track one without leaving the road
-
+[model.py](model.py) trains a Keras network to predict steering angles. [drive.py](drive.py) connects the saved model to the simulator. Watch the [recorded drive](video.mp4) or read the [training report](writeup_report.md).
 
 [//]: # (Image References)
 
@@ -18,9 +10,9 @@ The goals / steps of this project are the following:
 [gif1]: ./data/video.gif "Video"
 
 ---
-### Files Submitted & Code Quality
+## Files Submitted & Code Quality
 
-#### 1. Submission includes all required files and can be used to run the simulator in autonomous mode
+### Project files
 
 My project includes the following files:
 * model.py containing the script to create and train the model
@@ -28,41 +20,41 @@ My project includes the following files:
 * model.h5 containing a trained convolution neural network 
 * writeup_report.md or writeup_report.pdf summarizing the results
 
-#### 2. Submission includes functional code
+### Running the simulator
 Using the Udacity provided simulator and my drive.py file, the car can be driven autonomously around the track by executing 
 ```sh
 python drive.py model.h5
 ```
 
-#### 3. Submission code is usable and readable
+### Code structure
 
 The model.py file contains the code for training and saving the convolution neural network. The file shows the pipeline I used for training and validating the model, and it contains comments to explain how the code works.
 
-### Model Architecture and Training Strategy
+## Model Architecture and Training Strategy
 
-#### 1. An appropriate model architecture has been employed
+### Architecture
 
 My model consists of a convolution neural network that has been adapted from the NVIDIA end-to-end self-driving car demo. It consists of a cropping layer that excludes the hood of tha car and some of the extraneous scenery. The data is normalized in the model using a Keras lambda layer (code line 189). It also uses a combination of 5x5 and 3x3 filter sizes and depths between 24 and 64 for the 2D convolutional layers (model.py lines 192-196). The result of these layers is flattened and goes through the fully-connected layers that produce an estimate of the steering angle. Each of the fully-connected and convolutional layers employ the ReLU activation function to introduce non-linearity to the model. This model is thus a regression network. 
 
-#### 2. Attempts to reduce overfitting in the model
+### Regularization
 
 The model contains dropout layers in order to reduce overfitting (model.py lines 191). 
 
 The model was trained and validated on different data sets to ensure that the model was not overfitting. The model was tested by running it through the simulator and ensuring that the vehicle could stay on the track. The car drives similarly to the collector of the test data on the test track.
 
-#### 3. Model parameter tuning
+### Hyperparameters
 
 The model used an adam optimizer, so the learning rate was not tuned manually (model.py line 205).
 
-#### 4. Appropriate training data
+### Training data
 
 Training data was chosen to keep the vehicle driving on the road. I used a combination of center lane driving (5 laps), recovering from the left and right sides of the road (3 laps), and smooth turning data (3 laps). The inclusion of all of the above data was necessary to allow for the car to drive through the entire track without lunging into the water or hillside.
 
 For details about how I created the training data, see the next section. 
 
-### Model Architecture and Training Strategy
+## Model Architecture and Training Strategy
 
-#### 1. Solution Design Approach
+### Design decisions
 
 My first step was to use a convolution neural network model similar to the one defined in the NVIDIA paper. I thought this model might be appropriate because it has been shown to work with success for the same application on the paper. 
 
@@ -78,7 +70,7 @@ I thus decided to increase my training data to include more frames with only smo
 
 At the end of the process, the vehicle is able to drive autonomously around the track without leaving the road.
 
-#### 2. Final Model Architecture
+### Final architecture
 
 Here is a visualization of the architecture implemented using Keras:
 
@@ -106,7 +98,7 @@ Here is a visualization of the architecture implemented using Keras:
 | Fully connected		| 3rd of 3 FC layers that produces an estimate for the steering angle	|
 
 
-#### 3. Creation of the Training Set & Training Process
+### Building the training set
 
 To capture good driving behavior, I first recorded 5 laps on track one using center lane driving. Here is an example image of center lane driving:
 
